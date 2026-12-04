@@ -92,9 +92,15 @@ jobs:
           vuln-type: os,library
           severity: CRITICAL,HIGH
 
+      - name: Normalize GHCR owner
+        id: ghcr_owner
+        env:
+          REPOSITORY_OWNER: ${{ github.repository_owner }}
+        run: echo "owner=${REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+
       - name: Build and Push to GHCR
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/personal-expense-tracker:latest
+          tags: ghcr.io/${{ steps.ghcr_owner.outputs.owner }}/personal-expense-tracker:latest

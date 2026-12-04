@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pymongo
+python-dotenv
+pydantic
+pytest
+httpx2
+ruff
+bandit
+pip-audit
